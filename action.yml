@@ -1,0 +1,14 @@
+name: 'crtls'
+description: 'Certificate creation tool'
+inputs:
+  command:
+    description: 'Command to run, e.g. "ca generate -o certs"'
+    required: true
+runs:
+  using: 'docker'
+  image: "docker://ghcr.io/beryju/crtls:latest"
+  entrypoint: /bin/sh
+  # Split the command into arguments; a single args entry is passed as one argument.
+  args:
+    - -c
+    - /crtls ${{ inputs.command }}
